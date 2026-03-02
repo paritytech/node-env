@@ -2,6 +2,7 @@
 description: Start the Paseo dev stack (paseo node + eth-rpc) in tmux
 allowed-tools: Bash(deno run:*), Bash(tmux:*)
 argument-hint: [--build]
+model: haiku
 ---
 
 Start the Paseo development stack in tmux.

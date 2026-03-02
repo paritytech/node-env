@@ -2,6 +2,7 @@
 description: Start the Revive dev stack (dev-node + eth-rpc) in tmux
 allowed-tools: Bash(deno run:*), Bash(tmux:*)
 argument-hint: [--release] [--retester] [--build] [--consensus=<mode>]
+model: haiku
 ---
 
 Start the Revive development stack. This launches dev-node and eth-rpc in a tmux window named `servers`, then waits for the RPC endpoint to be ready.

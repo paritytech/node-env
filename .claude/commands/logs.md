@@ -2,6 +2,7 @@
 description: View or tail logs from a running service
 allowed-tools: Bash(tail:*), Bash(cat:*), Bash(ls:*), Read
 argument-hint: <service-name> [--follow]
+model: haiku
 ---
 
 View logs from a running node-env service. Logs are stored in `~/.node-env/logs/`.

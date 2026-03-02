@@ -11,8 +11,8 @@ deno run --allow-all mod.ts <command>
 # Or via deno task
 deno task start <command>
 
-# Or create a shell alias
-alias node-env='deno run --allow-all ~/github/node-env/mod.ts'
+# Or add bin/ to your PATH (the repo ships a script at bin/node-env)
+echo 'export PATH="$HOME/github/node-env/bin:$PATH"' >> ~/.zshrc
 ```
 
 ## Commands
