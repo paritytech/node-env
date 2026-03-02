@@ -1,0 +1,2 @@
+#!/bin/sh
+exec deno run --allow-all "$(dirname "$0")/../mod.ts" "$@"

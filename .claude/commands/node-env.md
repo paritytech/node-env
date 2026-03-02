@@ -2,6 +2,7 @@
 description: Run any node-env subcommand
 allowed-tools: Bash(deno run:*), Bash(tmux:*), Bash(cast:*), Bash(curl:*)
 argument-hint: <subcommand> [args...]
+model: haiku
 ---
 
 Run a node-env CLI command. Available subcommands:
