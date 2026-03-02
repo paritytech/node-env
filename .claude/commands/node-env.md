@@ -1,6 +1,6 @@
 ---
 description: Run any node-env subcommand
-allowed-tools: Bash(deno run:*), Bash(tmux:*), Bash(cast:*), Bash(curl:*)
+allowed-tools: Bash(node-env:*), Bash(tmux:*), Bash(cast:*), Bash(curl:*)
 argument-hint: <subcommand> [args...]
 model: haiku
 ---
@@ -23,7 +23,7 @@ Run a node-env CLI command. Available subcommands:
 User requested: `$ARGUMENTS`
 
 ```
-deno run --allow-all ~/github/node-env/mod.ts $ARGUMENTS
+node-env $ARGUMENTS
 ```
 
 If the user wants to interact with a running node after starting it (send transactions, check balances, etc.), use JSON-RPC calls against `http://localhost:8545`.

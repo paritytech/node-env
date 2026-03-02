@@ -1,6 +1,6 @@
 ---
 description: Start the Anvil dev stack (anvil-polkadot or system anvil) in tmux
-allowed-tools: Bash(deno run:*), Bash(tmux:*)
+allowed-tools: Bash(node-env:*), Bash(tmux:*)
 argument-hint: [--build] [--eth]
 model: haiku
 ---
@@ -10,5 +10,5 @@ Start anvil in a tmux window. Use `--eth` for the system anvil (standard Ethereu
 User provided these flags: `$ARGUMENTS`
 
 ```
-deno run --allow-all ~/github/node-env/mod.ts anvil-dev-stack $ARGUMENTS
+node-env anvil-dev-stack $ARGUMENTS
 ```
