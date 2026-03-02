@@ -1,6 +1,6 @@
 ---
 description: Start the Paseo dev stack (paseo node + eth-rpc) in tmux
-allowed-tools: Bash(deno run:*), Bash(tmux:*)
+allowed-tools: Bash(node-env:*), Bash(tmux:*)
 argument-hint: [--build]
 model: haiku
 ---
@@ -10,5 +10,5 @@ Start the Paseo development stack in tmux.
 User provided these flags: `$ARGUMENTS`
 
 ```
-deno run --allow-all ~/github/node-env/mod.ts paseo-dev-stack $ARGUMENTS
+node-env paseo-dev-stack $ARGUMENTS
 ```
