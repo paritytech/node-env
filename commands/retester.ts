@@ -33,6 +33,8 @@ export async function retesterTest(
         'run',
         '--quiet',
         '--release',
+        '--bin',
+        'retester',
         '--manifest-path',
         join(RETESTER_DIR, 'Cargo.toml'),
         '--',

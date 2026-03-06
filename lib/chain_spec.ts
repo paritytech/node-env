@@ -97,7 +97,9 @@ export async function patchChainSpec(
     let spec: any = JSON.parse(await Deno.readTextFile(inputPath))
 
     if (opts.retester) {
-        const patch = JSON.parse(await Deno.readTextFile(RETESTER_PATCH_PATH))
+        const patch = jsonParseBigInt(
+            await Deno.readTextFile(RETESTER_PATCH_PATH),
+        )
         spec = deepMerge(spec, patch)
     }
 
@@ -158,30 +160,46 @@ function isObject(val: unknown): val is Record<string, unknown> {
     return val !== null && typeof val === 'object' && !Array.isArray(val)
 }
 
+/** Parse JSON, converting integer literals that exceed MAX_SAFE_INTEGER to BigInt */
+function jsonParseBigInt(text: string): unknown {
+    return JSON.parse(
+        text.replace(
+            /(?<=[:,\[]\s*)(\d{16,})(?=\s*[,\]\}])/g,
+            (digits) =>
+                Number.isSafeInteger(Number(digits)) ? digits : `"${digits}n"`,
+        ),
+        (_, v) => {
+            if (typeof v === 'string' && /^\d+n$/.test(v)) {
+                return BigInt(v.slice(0, -1))
+            }
+            return v
+        },
+    )
+}
+
 /** JSON.stringify that serializes BigInt as plain integer literals */
 function jsonStringify(obj: unknown): string {
     const placeholder = '__BIGINT_'
     let counter = 0
-    const bigints = new Map<string, string>()
+    const bigints: string[] = []
 
     const json = JSON.stringify(
         obj,
         (_, v) => {
             if (typeof v === 'bigint') {
-                const key = `"${placeholder}${counter++}"`
-                bigints.set(key, v.toString())
-                return key.slice(1, -1)
+                const tag = `${placeholder}${counter++}__`
+                bigints.push(v.toString())
+                return tag
             }
             return v
         },
         2,
     )
 
-    let result = json
-    for (const [key, value] of bigints) {
-        result = result.replace(key, value)
-    }
-    return result
+    return json.replace(
+        new RegExp(`"${placeholder}(\\d+)__"`, 'g'),
+        (_, idx) => bigints[Number(idx)],
+    )
 }
 
 function hexEncode(bytes: Uint8Array): string {
