@@ -121,8 +121,8 @@ All services are built from source. Clone sibling repos next to `node-env`:
 ```
 github/
     node-env/              # this repo
-    polkadot-sdk/          # git@github.com:parity-revive/polkadot-sdk.git
-    foundry-polkadot/      # git@github.com:parity-revive/foundry-polkadot.git
+    polkadot-sdk/          # git@github.com:paritytech/polkadot-sdk.git
+    foundry-polkadot/      # git@github.com:paritytech/foundry-polkadot.git
     paseo/                 # git@github.com:paseo-network/runtimes.git
     mitmproxy/             # git@github.com:pgherveou/mitmproxy.git (optional, for proxy mode)
 ```
